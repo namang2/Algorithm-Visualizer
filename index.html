@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>Algorithm visualizer</span>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="info-btn" id="infoBtn">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Algorithms</h3>
+                    <div class="algorithm-list">
+                        <button class="algorithm-btn active" data-algorithm="bubble">
+                            <i class="fas fa-circle"></i>
+                            Bubble Sort
+                        </button>
+                        <button class="algorithm-btn" data-algorithm="selection">
+                            <i class="fas fa-mouse-pointer"></i>
+                            Selection Sort
+                        </button>
+                        <button class="algorithm-btn" data-algorithm="insertion">
+                            <i class="fas fa-arrow-right"></i>
+                            Insertion Sort
+                        </button>
+                        <button class="algorithm-btn" data-algorithm="merge">
+                            <i class="fas fa-code-branch"></i>
+                            Merge Sort
+                        </button>
+                        <button class="algorithm-btn" data-algorithm="quick">
+                            <i class="fas fa-bolt"></i>
+                            Quick Sort
+                        </button>
+                        <button class="algorithm-btn" data-algorithm="heap">
+                            <i class="fas fa-tree"></i>
+                            Heap Sort
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Controls</h3>
+                    <div class="control-group">
+                        <label for="arraySize">Array Size: <span id="arraySizeValue">30</span></label>
+                        <input type="range" id="arraySize" min="10" max="100" value="30" class="slider">
+                    </div>
+                    <div class="control-group">
+                        <label for="speed">Speed: <span id="speedValue">50ms</span></label>
+                        <input type="range" id="speed" min="1" max="200" value="50" class="slider">
+                    </div>
+                    <div class="control-buttons">
+                        <button class="btn btn-primary" id="startBtn">
+                            <i class="fas fa-play"></i>
+                            Start
+                        </button>
+                        <button class="btn btn-secondary" id="pauseBtn" disabled>
+                            <i class="fas fa-pause"></i>
+                            Pause
+                        </button>
+                        <button class="btn btn-secondary" id="resetBtn">
+                            <i class="fas fa-undo"></i>
+                            Reset
+                        </button>
+                        <button class="btn btn-secondary" id="randomizeBtn">
+                            <i class="fas fa-shuffle"></i>
+                            Randomize
+                        </button>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Statistics</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Comparisons:</span>
+                            <span class="stat-value" id="comparisons">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Swaps:</span>
+                            <span class="stat-value" id="swaps">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Time:</span>
+                            <span class="stat-value" id="time">0ms</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="visualization-container">
+                <div class="algorithm-info">
+                    <div class="algorithm-header">
+                        <h2 id="algorithmTitle">Bubble Sort</h2>
+                        <div class="complexity-info">
+                            <span class="complexity best">Best: <span id="bestCase">O(n)</span></span>
+                            <span class="complexity average">Average: <span id="averageCase">O(n²)</span></span>
+                            <span class="complexity worst">Worst: <span id="worstCase">O(n²)</span></span>
+                            <span class="complexity space">Space: <span id="spaceComplexity">O(1)</span></span>
+                        </div>
+                    </div>
+                    <div class="algorithm-description">
+                        <p id="algorithmDesc">
+                            Bubble sort repeatedly compares adjacent elements and swaps them if they are in wrong order.
+                            The largest elements "bubble up" to the end of the array in each pass.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="visualization-canvas">
+                    <div class="canvas-header">
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color default"></div>
+                                <span>Unsorted</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color comparing"></div>
+                                <span>Comparing</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color swapping"></div>
+                                <span>Swapping</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color sorted"></div>
+                                <span>Sorted</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color pivot"></div>
+                                <span>Pivot</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="array-container" id="arrayContainer"></div>
+                </div>
+            </div>
+        </main>
+        <div class="modal" id="infoModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>About Algorithm visualizer</h3>
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Algorithm visualizer helps you understand
+                        how different sorting algorithms work through interactive animations.
+                    </p>
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>6 different sorting algorithms</li>
+                        <li>Real-time statistics tracking</li>
+                        <li>Adjustable speed and array size</li>
+                        <li>Dark/Light theme support</li>
+                        <li>Responsive design</li>
+                        <li>Time complexity information</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        Algorithm visualizer by Naman Gupta and Prajval Panchal
+    </footer>
+    <script src="algorithms.js"></script>
+    <script src="visualizer.js"></script>
+
+</body>
+
+</html>
